@@ -279,8 +279,9 @@ export function instrument(canvas, diagram, onRead) {
     const f = Math.min(w / 404, h / 280) * scale;
     ctx.scale(f, f);
     const gap = 0.105,
-      start = -0.65 + gap,
-      end = tau - 0.65 - gap;
+      missingTooth = -tau / 12,
+      start = missingTooth + gap,
+      end = tau + missingTooth - gap;
     const gold = ctx.createLinearGradient(-140, -110, 150, 125);
     [
       [0, "#4e4736"],
@@ -297,7 +298,10 @@ export function instrument(canvas, diagram, onRead) {
     band(133, 129, 0.2, start, end, "#494638", "#d4bd87");
     for (let k = 0; k < 240; k++) {
       let a = (k * tau) / 240;
-      if (Math.abs(Math.atan2(sin(a + 0.65), cos(a + 0.65))) < gap) continue;
+      if (
+        Math.abs(Math.atan2(sin(a - missingTooth), cos(a - missingTooth))) < gap
+      )
+        continue;
       let r = k % 10 === 0 ? 136 : k % 5 === 0 ? 139 : 143;
       path(
         [project(r * cos(a), r * sin(a)), project(146 * cos(a), 146 * sin(a))],
@@ -307,7 +311,11 @@ export function instrument(canvas, diagram, onRead) {
     }
     for (let k = 0; k < 24; k++) {
       let a = (k * tau) / 24;
-      if (Math.abs(Math.atan2(sin(a + 0.65), cos(a + 0.65))) < 0.15) continue;
+      if (
+        Math.abs(Math.atan2(sin(a - missingTooth), cos(a - missingTooth))) <
+        0.15
+      )
+        continue;
       band(157, 150, -3, a - 0.055, a + 0.055, gold, "#bba776");
       const [x, y] = project(137 * cos(a), 137 * sin(a));
       ctx.save();
@@ -347,7 +355,7 @@ export function instrument(canvas, diagram, onRead) {
       ctx.fillStyle = "#dbbf83";
       ctx.fill();
     }
-    const [x, y] = project(150 * cos(-0.65), 150 * sin(-0.65));
+    const [x, y] = project(150 * cos(missingTooth), 150 * sin(missingTooth));
     path(
       [
         [x, y],
