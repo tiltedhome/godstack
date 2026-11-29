@@ -25,7 +25,6 @@ document
   .forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
 let m = 0,
   p = 0,
-  inspections = 0,
   tilting = false;
 const address = (m, p) => "#" + movements[m].id + "/" + (p + 1);
 const apparatus = instrument($("canvas"), $("#diagram"), reveal);
@@ -47,7 +46,7 @@ function read() {
   if (location.hash !== address(m, p))
     history.replaceState(null, "", address(m, p));
   const item = movements[m],
-    [heading, body, quote, voice] = item.passages[p],
+    { title: heading, body, quote, voice, caption } = item.passages[p],
     parts = heading.split("|");
   $("#kicker").textContent = "Movement " + pad(m + 1) + " / " + item.name;
   $("#title").innerHTML = parts[0] + " <br><em>" + parts[1] + "</em>";
@@ -63,7 +62,10 @@ function read() {
     (m === 7 ? "12:00 · Lunch" : "11:" + pad(51 + m) + " · Before lunch");
   $("#clock svg").style.width = "13px";
   $("#clock svg").style.height = "13px";
-  $("#plate").textContent = item.plate;
+  $("#plate").textContent = caption;
+  // Ack records a reply from the gate, including the erroneous echo at the start.
+  const acknowledged = m === 0 || (m === 1 && p < 2) || (m === 7 && p === 2);
+  $("#ack").textContent = acknowledged ? "ACK 1 · Heard" : "ACK 0 · Waiting";
   $("#fig").textContent =
     "FIG. " + String.fromCharCode(65 + m) + " / " + pad(p + 1);
   $("#next").innerHTML =
@@ -107,7 +109,6 @@ function read() {
   $("#fiction").textContent = item.fiction;
   showSection("hearing");
   $("#finding").hidden = true;
-  inspections = 0;
   apparatus.set(m, p, quote);
   measurement();
   document.title = parts.join(" ") + " · Godstack";
@@ -118,15 +119,11 @@ function measurement() {
 }
 function reveal(action) {
   if (action === "inspect") apparatus.signal();
-  let item = movements[m],
-    e = item.evidence;
-  let line =
-    action === "inspect"
-      ? e[inspections++ % e.length]
-      : action === "zoom"
-        ? e[1]
-        : e[m === 4 ? 1 : 0];
-  $("#finding").textContent = line;
+  const finding = movements[m].passages[p].finding;
+  $("#finding").textContent =
+    m === 4 && action === "rotate" && apparatus.turned
+      ? "A second face comes into view on the right. The left gauge stays flat."
+      : finding;
   $("#finding").hidden = false;
   measurement();
 }

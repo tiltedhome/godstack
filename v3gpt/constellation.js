@@ -2,7 +2,7 @@
 const tau = 2 * Math.PI;
 const { sin, cos, sqrt } = Math;
 const count = 48;
-function position(stage, i, time) {
+export function position(stage, i, time) {
   const u = (i + 0.5) / count,
     t = u * tau;
   const ring = i % 4,

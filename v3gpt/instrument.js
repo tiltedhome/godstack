@@ -1,5 +1,5 @@
 import { sky } from "./sky.js";
-import { drawConstellation } from "./constellation.js";
+import { drawConstellation, position } from "./constellation.js";
 // Orthographic drawing of the same engraved wheel in each deposition.
 const tau = 2 * Math.PI,
   cos = Math.cos,
@@ -101,7 +101,7 @@ export function instrument(canvas, diagram, onRead) {
     } else {
       ctx.save();
       // The engraved rose recedes as the later witnesses take the stand.
-      ctx.globalAlpha *= s < 2 ? 1 : .3;
+      ctx.globalAlpha *= s < 2 ? 1 : 0.3;
       const petalCount = s === 1 ? 7 : 5;
       for (let p = 0; p < petalCount; p++) {
         const a = (tau * p) / petalCount;
@@ -190,15 +190,17 @@ export function instrument(canvas, diagram, onRead) {
           .join("");
         return '<path d="' + face(0, 0) + face(offset, lift) + edges + '"/>';
       };
-      const lines = samples(60, (t) => {
-        const a = t * tau + angle,
-          r = 56 * cos((stage === 1 ? 7 : 5) * (a - angle));
-        return 128 + r * cos(a) + "," + (95 + r * sin(a));
+      const lines = Array.from({ length: 48 }, (_, i) => {
+        const [x, y] = project(...position(stage, i, 0));
+        return [128 + x * 0.57, 99 + y * 0.57].join(",");
       }).join(" ");
+      const dash = stage === 7 && passage === 2 ? "none" : "445 14";
       diagram.innerHTML =
         '<svg viewBox="0 0 256 190" aria-label="Simplified instrument diagram"><g transform="translate(128 95) scale(' +
         scale +
-        ') translate(-128 -95)" fill="none" stroke="#c6a366"><circle cx="128" cy="95" r="73" stroke-dasharray="445 14" transform="rotate(' +
+        ') translate(-128 -95)" fill="none" stroke="#c6a366"><circle cx="128" cy="95" r="73" stroke-dasharray="' +
+        dash +
+        '" transform="rotate(' +
         angle * 57 +
         ' 128 95)"/><circle cx="128" cy="95" r="66"/>' +
         (stage === 4
@@ -211,6 +213,9 @@ export function instrument(canvas, diagram, onRead) {
                 angle * 57 +
                 ' 128 95)"><rect x="94" y="61" width="68" height="68"/><rect x="109" y="76" width="38" height="38"/><path d="m94 61 15 15m53 -15 -15 15m15 53 -15 -15m-53 15 15 -15"/></g>'
               : "")) +
+        (stage === 7 && passage === 1
+          ? '<rect x="207" y="77" width="6" height="13" fill="#d8b677"/>'
+          : "") +
         "</g></svg>";
       return;
     }
@@ -384,7 +389,7 @@ export function instrument(canvas, diagram, onRead) {
     drawConstellation(ctx, project, oldStage, stage, blend, phase, signal);
     if (signal < 1) {
       ctx.save();
-      ctx.globalAlpha = .65 * (1 - signal);
+      ctx.globalAlpha = 0.65 * (1 - signal);
       ctx.setLineDash([2, 4]);
       path(arc(12 + signal * 141, 2, 0, tau), "#f1cf8d", 1);
       ctx.restore();
@@ -421,10 +426,16 @@ export function instrument(canvas, diagram, onRead) {
     ctx.fillStyle = "#deca9b";
     ctx.font = "5.8px monospace";
     ctx.fillText(
-      stage === 7 && passage === 2 ? "RECEIVED" : "FIG. A",
+      stage === 7 && passage === 2 ? "RECEIVED" : "OPEN",
       x + 15,
       y - 22,
     );
+    if (stage === 7 && passage === 1) {
+      ctx.save();
+      ctx.translate(10, -10);
+      band(157, 130, 1, start - 2 * gap, start, gold, "#f1d8a9");
+      ctx.restore();
+    }
     if (stage === 7 && passage === 2)
       band(157, 130, 1, start - 2 * gap, start, gold, "#f1d8a9");
   }
@@ -513,6 +524,9 @@ export function instrument(canvas, diagram, onRead) {
   };
   document.addEventListener("visibilitychange", update);
   return {
+    get turned() {
+      return Math.abs(sin(angle)) > 0.1;
+    },
     set(s, p, text) {
       inscription = text;
       signal = 1;
@@ -523,6 +537,10 @@ export function instrument(canvas, diagram, onRead) {
         angle = 0;
         tilt = 0;
         scale = 1;
+      }
+      if (s === 4 && (stage !== s || passage !== p)) {
+        if (p === 0) angle = 0;
+        else if (Math.abs(sin(angle)) < 0.3) angle = 0.72;
       }
       stage = s;
       passage = p;
