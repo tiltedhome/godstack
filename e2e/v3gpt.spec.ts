@@ -150,3 +150,31 @@ test("short phones switch between reading and examining in place", async ({
     568,
   );
 });
+
+test("Ack's readout and the tooth agree with the evidence on direct passage links", async ({
+  page,
+}) => {
+  await page.goto("https://hearing.test/#dolphin/3");
+  await expect(page.locator("#ack")).toHaveText("ACK 0 · Waiting");
+  await page.locator("#inspect").click();
+  await expect(page.locator("#finding")).toContainText("loop returns");
+  for (const [passage, caption] of [
+    [2, "The tooth beside its seat"],
+    [3, "Contact closed · Reply received"],
+  ] as const) {
+    await page.goto("https://hearing.test/#receipt/" + passage);
+    await expect(page.locator("#plate")).toHaveText(caption);
+    await expect(page.locator("#ack")).toHaveText(
+      passage === 2 ? "ACK 0 · Waiting" : "ACK 1 · Heard",
+    );
+    if (!(await page.locator("#diagram").isVisible())) {
+      await page.locator("#options").click();
+      await page.locator("#flat").click();
+      await page.locator("#close").click();
+    }
+    await expect(page.locator("#diagram circle").first()).toHaveAttribute(
+      "stroke-dasharray",
+      passage === 2 ? "445 14" : "none",
+    );
+  }
+});
