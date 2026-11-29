@@ -2,6 +2,7 @@
 const tau = 2 * Math.PI;
 const { sin, cos, sqrt } = Math;
 const count = 48;
+const ringSpeed = 0.8;
 export function position(stage, i, time) {
   const u = (i + 0.5) / count,
     t = u * tau;
@@ -64,19 +65,45 @@ export function position(stage, i, time) {
       ];
     }
     default: {
-      // The scattered witnesses close into a single ring at handover.
-      const a = t + time * 0.18;
+      // The heat budget returns to one ring for the ruling.
+      const a = t + time * ringSpeed;
       return [100 * cos(a), 100 * sin(a), 12 + 10 * sin(2 * a)];
     }
   }
 }
-export function drawConstellation(ctx, project, from, to, blend, time, signal) {
+export const inlet = [135, -42, 46];
+export const lastTurnSeconds = 24;
+
+// Preserve the phase of the circulating ring when the reader seats the tooth.
+export function receiptPosition(i, startPhase, age) {
+  const turn = Math.min(age / lastTurnSeconds, 1);
+  const a = (tau * (i + 0.5)) / count + startPhase * ringSpeed + tau * turn;
+  const q = [100 * cos(a), 100 * sin(a), 12 + 10 * sin(2 * a)];
+  if (i !== 0) return q;
+  const t = Math.min(age / 2.4, 1);
+  const ease = t * t * (3 - 2 * t);
+  return q.map((v, k) => v + (inlet[k] - v) * ease);
+}
+export function drawConstellation(
+  ctx,
+  project,
+  from,
+  to,
+  blend,
+  time,
+  signal,
+  receiptAge,
+  startPhase,
+) {
   const opacity = from === 4 ? blend : to === 4 ? 1 - blend : 1;
   if (opacity < 0.01) return;
   ctx.save();
   ctx.globalAlpha = opacity;
   const lights = Array.from({ length: count }, (_, i) => {
-    const dst = position(to, i, time);
+    const dst =
+      receiptAge === null
+        ? position(to, i, time)
+        : receiptPosition(i, startPhase, receiptAge);
     const src = blend < 1 ? position(from, i, time) : dst;
     const q = dst.map((v, k) => src[k] + (v - src[k]) * blend);
     // Inspection draws the witnesses into one filament, then releases them.
@@ -84,14 +111,20 @@ export function drawConstellation(ctx, project, from, to, blend, time, signal) {
     q[0] += (175 * (i / (count - 1) - 0.5) - q[0]) * fold;
     q[1] *= 1 - fold;
     q[2] += (25 + 7 * sin(i * 0.24 + signal * tau) - q[2]) * fold;
-    return { p: project(...q), height: q[2] };
+    return {
+      p: project(...q),
+      height: q[2],
+      diverted: receiptAge !== null && i === 0,
+    };
   });
   ctx.lineWidth = 0.55;
   ctx.strokeStyle = "rgba(200,225,218,.34)";
   ctx.beginPath();
-  for (let i = 0; i < count; i++) {
+  const first = receiptAge === null ? 0 : 1;
+  for (let i = first; i < count; i++) {
     const [x, y] = lights[i].p;
-    const [u, v] = lights[(i + (to === 2 ? 4 : 1)) % count].p;
+    const [u, v] =
+      lights[first + ((i - first + (to === 2 ? 4 : 1)) % (count - first))].p;
     ctx.moveTo(x, y);
     ctx.lineTo(u, v);
   }
@@ -99,11 +132,12 @@ export function drawConstellation(ctx, project, from, to, blend, time, signal) {
   for (const {
     p: [x, y],
     height,
+    diverted,
   } of lights.sort((a, b) => a.height - b.height)) {
-    const r = Math.max(0.75, 1.55 + height * 0.012);
+    const r = diverted ? 4 : Math.max(0.75, 1.55 + height * 0.012);
     const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 3.5);
     halo.addColorStop(0, "#ffedb9");
-    halo.addColorStop(0.24, "#eac78c");
+    halo.addColorStop(0.24, diverted ? "#ffad52" : "#eac78c");
     halo.addColorStop(0.43, "#d6bc8544");
     halo.addColorStop(1, "#d6bc8500");
     ctx.fillStyle = halo;

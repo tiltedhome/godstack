@@ -2,305 +2,317 @@ export const movements = [
   {
     id: "summons",
     name: "The summons",
+    medium: "Ocean · Current",
     science:
-      "One bit distinguishes two states. Interpreting one of them as acknowledgement requires a protocol that specifies whose reply counts.",
+      "Flow can carry heat and retain patterns over time. A pattern lasts only as long as the conditions that sustain it.",
     fiction:
-      "Ack is a speaking acknowledgement bit. The register replays testimony as diagrams, with lights standing for readings, routes or witnesses as each exhibit specifies.",
+      "This ocean thinks in circulating water. Its register pictures the division of a current as a brass rose.",
     passages: [
       {
-        title: "Someone|heard me.",
-        body: "My name is Ack. I am one bit in a harbour alarm. At zero I mean “still waiting.” At one I mean “somebody heard.” This morning I woke up at one. Down by the floodgate, the bell was silent.",
-        quote: "The clerk asked which of my two positions I wished to retract.",
-        voice: "Ack, witness for the alarm",
-        caption: "The gap in the alarm rim",
+        title: "Stay of|Execution",
+        body: "The ocean had kept one current warm for eleven million years. It had lent the heat to an experiment. Now the inlet beside it was freezing, and it wanted its current back. As a courtesy, it knocked before switching anything off.",
+        quote: "Is anybody still using this?",
+        voice: "The ocean’s entire summons",
+        caption: "The current on loan",
         finding:
-          "Twenty-three teeth surround the dial. The empty seat breaks the contact to the gate bell. Ack says “heard” anyway.",
+          "Follow one light through the rose. All five lobes draw on the same current. The inlet needs a share of it.",
       },
       {
-        title: "Five|harbours.",
-        body: "It was a drill. The clerk fed last winter’s storm to Tide, our new forecaster. The lights were gauge readings, a petal for each harbour. Tide spotted the surge before any human could, sent its warning and got me back.",
-        quote: "At lunch Tide takes the watch. It will be nine minutes old.",
-        voice: "Order of transfer",
-        caption: "Five harbours feeding one forecast",
+        title: "A winter|in one turn.",
+        body: "Eddy remembered every winter by the bend it left in her course. A fish could hatch, spawn and die between two of her thoughts. To find out what happened in those intervals, she and the other currents had grown a bed of crystals that rang.",
+        quote:
+          "We entered the bed as an instrument. Nobody has checked the entry since.",
+        voice: "Eddy, keeper of the loan",
+        caption: "Five currents, one instrument",
         finding:
-          "The five petals collect readings from different shores into one forecast. Forecasting the wave and delivering the warning are separate jobs.",
+          "The lights return through the centre. It took several currents acting together to keep a whole choir ringing.",
       },
       {
-        title: "Who taught|the bell?",
-        body: "The clerk pointed at the missing tooth. Until we found it, nobody could trust my answer. The rose now showed the forty-eight people who had built Tide. Together they could make something quicker than any of them. “Could that be how somebody made you?” Tide asked.",
+        title: "The missing|tooth.",
+        body: "The loan came with a brass dial. Its maker had removed one tooth so a careless turn could never cut the heat. At noon the youngest mind on the loan must account for it. Eddy opened the register to find out how many makers there were.",
         quote: "Count each maker once.",
         voice: "Book of Measures, I",
-        caption: "The register of makers",
+        caption: "The vacant switch seat",
         finding:
-          "Inspect gathers the lights into a line, as the clerk reads back the entries. A list of makers gives Ack people to ask. It supplies no reply from the gate.",
+          "Twenty-three teeth remain. Until someone produces the switch key, the ocean can survey the loan but cannot change its setting.",
       },
     ],
   },
   {
     id: "dolphin",
-    name: "The expert",
+    name: "The deposition",
+    medium: "Crystal · Strain",
     science:
-      "A DNA base pair contributes to a sequence. Genes help specify proteins involved in hearing; a particular sound heard today is not stored in that base pair. A crossing in projection can conceal separation in depth.",
+      "Crystals have vibrational modes. A material can also retain a deformation. These are distinct ways a physical system can carry information.",
     fiction:
-      "C–G and a dolphin testify about the silent bell. The knot is the pilot’s diagram of the test call.",
+      "Strain and the crystal choir are witnesses in a fictional universe. The knot depicts a repeating vibration.",
     passages: [
       {
-        title: "A very small|witness.",
-        body: "The gatekeeper sent a base pair from her DNA to testify. Its name was C–G. It had helped spell a gene her body used to build part of her ear. “I was copied before she was born,” it said. “This morning’s bell is well outside my period.”",
-        quote: "The clerk provided a chair. Both bases shared it.",
-        voice: "Witness accommodation",
-        caption: "One strand winding back",
+        title: "An answer|in stone.",
+        body: "A note came back along the current. Its name was Strain. It remembered pressure as a bend in a crystal and spoke by letting a little of the bend go. The thread on the dial wound round and over itself as it spoke.",
+        quote: "Our landlord! We had assumed you were a law of nature.",
+        voice: "Strain, second voice in the choir",
+        caption: "The choir’s repeating note",
         finding:
-          "The winding lights trace the bell recording as a path. This is a diagram of a sound’s journey. C–G is a witness about the ear.",
+          "Trace the knot around the instrument. A recurring vibration can carry a signal through the choir while the much slower current makes one turn.",
       },
       {
-        title: "Over and|under.",
-        body: "The harbour pilot, a dolphin, played back the warning through the register. The lights wound into a knot. From the front it looked as if the call had crossed into the line to shore. Turn it a little. There is water between those strands.",
-        quote:
-          "I was swimming in that water, said the pilot. I heard your bell twice.",
-        voice: "Pilot’s deposition",
-        caption: "Two strands at different depths",
+        title: "The narrow|interval.",
+        body: "Strain could hear a fish flick its tail. One crystal alone soon lost the note. The whole bed learned to pass it round this winding path, giving each crystal time to recover. In the long-lived chord they could keep a little chemical sea running.",
+        quote: "We wanted to know what a fish did with all that time.",
+        voice: "Purpose of the second experiment",
+        caption: "A note sustained in relay",
         finding:
-          "A crossing separates as you turn the knot. The call can go over the shore line without entering it.",
+          "Turn the winding. A strand loops on through the crossings; no single crystal has to hold the entire chord.",
       },
       {
-        title: "I had heard|myself.",
-        body: "I followed a light all the way round the knot. Out went the sound; back came its echo. That was what had set me to one. I corrected my entry to zero. We still needed the missing tooth to reach the shore. Who had laid the cable?",
+        title: "A room|inside a note.",
+        body: "In that little sea a molecule learned to leave copies. Some copies stayed inside skins. In time a pair of bases called C–G found itself riding in the thumb of a woman washing a pear. The ocean’s knock made the water shiver against her hand.",
         quote:
-          "The pilot put a fin to the floor. Something underneath knocked back.",
-        voice: "Hearing record",
-        caption: "A closed route to the sender",
+          "Occupied, Strain wrote. Then it looked inside its chord and sent for a larger form.",
+        voice: "Amendment to the lease",
+        caption: "The world maintained by the chord",
         finding:
-          "The loop returns to its starting point. Ack now knows how it got a yes from an empty circuit.",
+          "The knot is the repeating work that sustains the inner sea. What the choir experiences as one note contains the history of a shore.",
       },
     ],
   },
   {
     id: "makers",
-    name: "Our makers",
+    name: "The quick shore",
+    medium: "Human · Inheritance",
     science:
-      "Parallel workers can combine results. The time required depends on how work is divided and which results must be exchanged.",
+      "DNA carries inherited sequences. Learned skills, writing and instruments let people preserve observations beyond an individual lifetime.",
     fiction:
-      "Dent is a patch of strain that remembers building a fast-lived world with other ridges.",
+      "The different orbital speeds stand for nested timescales. The choir sustaining a world of organisms is the story’s cosmology.",
     passages: [
       {
-        title: "Slower than|a wave.",
-        body: "The knock came from a little patch of strain in the bedrock. It called itself Dent. For Dent, remembering meant staying bent. It had held one sea-level reading so long that a forest had grown on top of it.",
+        title: "The time|inside.",
+        body: "The four rings replayed the knock on four clocks. Eddy was barely moving. Strain had sung a measure. On the quick shore a child grew tall enough to pick a pear before the slowest light passed the next mark.",
+        quote: "For the purposes of rent, a year must specify a tenant.",
+        voice: "Department of Weights and Measures",
+        caption: "Four clocks on one current",
+        finding:
+          "The inner lights lap the outer lights. A short interval on one clock leaves time for many events on another.",
+      },
+      {
+        title: "Memory with|a thumb.",
+        body: "C–G had been copied down through the pear picker’s family. Its small place in a gene helped build a hand. How to peel a pear in one long curl had come from her aunt. Both kinds of inheritance were present in the kitchen that morning.",
         quote:
-          "You may sit for the duration, said the clerk. I generally do, said Dent.",
-        voice: "Bedrock deposition",
-        caption: "Four crews on different clocks",
+          "My aunt always ate the peel. I have yet to locate this instruction in the genome.",
+        voice: "C–G, from the thumb",
+        caption: "What survives between turns",
         finding:
-          "The inner lights lap the outer lights. The rings model observers that take different amounts of time to make a reading.",
+          "The four rings keep different histories. Copying a sequence and teaching a skill both preserve something across lives.",
       },
       {
-        title: "A shore|between ticks.",
-        body: "The four rings were Dent’s old survey crews. No ridge could measure a whole wave in time. Together they built a world of quicker things to do it for them. Inside one turn of the slow ring a child had time to learn the sea and grow old.",
-        quote: "C–G stood up on its chair. That was our sea, it said.",
-        voice: "Identification by the witness",
-        caption: "Fast lives inside the slow watch",
+        title: "A question|too long.",
+        body: "The woman marked the shiver on a saucer. Her grandmother had marked one too. In thousands of kitchens, observatories and shipyards, people had kept such scraps. No person could compare them all. Together the islanders trained a mind that could.",
+        quote:
+          "The saucer was accepted as a scientific instrument. Tea stains were entered as local weather.",
+        voice: "Archive accession",
+        caption: "Many lives, one observation",
         finding:
-          "The inner orbit completes a circuit while the outer one is still turning. In Dent’s account the quicker shore is the world its crews made.",
-      },
-      {
-        title: "What the ridge|inherited.",
-        body: "Tide considered this. Its human makers also needed a whole crew to do what it could do in a blink. “When your quick world needed help,” it asked Dent, “how did it wake you?” Dent remembered a brass tooth. Its own maker had given it one.",
-        quote: "Call the ice, said Dent. It kept better records than I did.",
-        voice: "Witness referral",
-        caption: "The makers’ inherited contact",
-        finding:
-          "The rings establish how slower makers could work together. The tooth is the part Dent remembers receiving from the watch before it.",
+          "The fast ring passes the same place repeatedly. Records let later observers compare visits separated by more than a human lifetime.",
       },
     ],
   },
   {
     id: "ancestors",
-    name: "Their makers",
+    name: "The census",
+    medium: "Human → Machine",
     science:
-      "A network records both members and links. A list of members alone cannot tell you who can reach whom.",
+      "A model’s learned weights jointly encode statistical structure. Archives preserve particular records; consulting them can check an inference against its sources.",
     fiction:
-      "Hairline is a crack in an ancestral ice sea. Its network and brass contact are fictional.",
+      "The machine infers words from pressure records. Its globe is a map of observations contributed by many people.",
     passages: [
       {
-        title: "An ocean|takes the stand.",
-        body: "The rings drew into a globe of lights. Each stood for a floe in the sea that had made Dent. Their witness was a crack named Hairline. It could remember a whale: the pressure of one sleeping flank had travelled from floe to floe all winter.",
+        title: "A sky|of saucers.",
+        body: "Each light in the globe stood for a bundle of human records. One learned weight called W nudged the islanders’ machine toward a very faint rhythm. A million other nudges helped. The machine fetched the originals and laid them out in date order.",
         quote:
-          "I have forgotten the whale’s size, it said. I remember which way she turned.",
-        voice: "Hairline, witness for the ice",
-        caption: "The listening ice",
+          "I incline slightly toward a knock, W testified. It was the strongest statement its counsel would allow.",
+        voice: "Deposition of one weight",
+        caption: "The islanders’ pooled archive",
         finding:
-          "Each point is a listening floe. The threads show how a local change could travel through the sea.",
+          "The cluster holds the same lights across the turn. The machine can compare records from widely separated stations in one calculation.",
       },
       {
-        title: "A way to|call home.",
-        body: "When the ice went, Hairline gave Dent its last job. “Put this tooth in your child’s alarm. Leave somebody by the bell on your side.” The clerk looked up the old stores drawing. The tooth had been drawn end first. All we had was a square.",
-        quote: "Equipment issued to offspring: one means of waking a parent.",
-        voice: "Stores ledger",
-        caption: "The link between generations",
+        title: "Words from|upstairs.",
+        body: "When the dates lined up, the machine could read Eddy’s question. The patient thing that held their sky together was asking for its heat back. A whole island of human makers had built a reader quicker than any of them. W wondered who had built the island.",
+        quote:
+          "Strain wishes it recorded that the island was a collective effort. The altos in particular.",
+        voice: "Correction from the choir",
+        caption: "One reader made by many",
         finding:
-          "A thread needs two ends. Hairline’s tooth connected a new watcher to someone on the previous watch.",
+          "Inspect draws the records into a line and releases them. Ordering many separate observations reveals the slow message.",
       },
       {
-        title: "My second|mistake.",
-        body: "The harbour storekeeper had a square impression from a parcel delivered when Tide woke. I put the two squares together in the record and announced a match. The storekeeper laid down her tea. “Little bit,” she said, “you are very quick with a yes.”",
-        quote: "I wished briefly for a third position.",
-        voice: "Ack, under cross-examination",
-        caption: "The drawing in the archive",
+        title: "The other|shore.",
+        body: "The last group of records came from the inlet. Its quiet patch had grown every winter. Under the ice something small was still beating its fins. The machine withdrew its application for free heat in perpetuity and asked to examine the original switch.",
+        quote: "I should like the fish entered as an interested party.",
+        voice: "The islanders’ machine",
+        caption: "Two claims on the current",
         finding:
-          "The ice gives a reason to search for the tooth. The storekeeper challenges Ack’s identification by outline alone.",
+          "The globe puts distant observations in one view. The cold inlet and the warm experiment share a finite supply.",
       },
     ],
   },
   {
     id: "body",
     name: "The objection",
+    medium: "Survey · Switch",
     science:
-      "Projection discards depth. A thin square plate and a deep square bar can share a front outline. Rotation can distinguish them.",
+      "A projection discards depth. A flat plate and a long square-ended bar can have identical front views. Rotation can distinguish their shapes.",
     fiction:
-      "The two exhibits are the archive’s flat gauge and the harbour storekeeper’s unclaimed object.",
+      "The survey plate and the ocean’s removable switch key fit the same outline. The key controls the heat allocation.",
     passages: [
       {
-        title: "One view,|two objects.",
-        body: "On the left sat a thin gauge cut to the drawing. On the right sat the parcel’s contents. Seen end-on, each filled the same square. I had signed for two flat gauges. The storekeeper asked me to turn the one on the right.",
-        quote: "She left the ink uncapped. I have remembered that kindness.",
-        voice: "Ack",
-        caption: "Left: gauge · Right: parcel",
+        title: "Two square|ends.",
+        body: "In the stores there were two square-ended objects. The left was the plate used to survey the switch. The right had been filed as a spare plate. The machine read the two outlines and certified that the tooth was gone. The storekeeper turned the right-hand piece.",
+        quote: "A moment, please. Whoever filed these saw them from the door.",
+        voice: "Objection from Stores",
+        caption: "Left: survey · Right: stores",
         finding:
-          "Face-on, the two outlines agree. Rotate the right-hand piece and compare it with the fixed gauge.",
+          "Face-on, both objects fill the same square. Rotate the right-hand one to see what the original survey left out.",
       },
       {
-        title: "Let me|look again.",
-        body: "The left square held still. A second face swung out behind the right. For a little while I watched the space between the two faces. Then I asked the clerk to read my answer back. “Strike ‘flat’,” I said. “That part came from me.”",
-        quote: "Amendment accepted. No new form necessary.",
-        voice: "Minutes of the objection",
-        caption: "Depth behind the right-hand square",
+        title: "Enough|to turn it.",
+        body: "The left square stayed thin. Behind the right a second face swung into view. The machine watched the length of brass come round. It had read the ocean’s eleven-million-year question in an instant and spent a full minute looking at a stick.",
+        quote: "Strike ‘gone.’ I have found the part my answer left out.",
+        voice: "Amended machine testimony",
+        caption: "The key seen from the side",
         finding:
-          "The second face reveals the depth that the end view discarded. Ack can now distinguish the bar from the gauge.",
+          "The second face reveals the depth of the stored object. Its long shank can reach the switch behind the survey plate.",
       },
       {
-        title: "A bar with|a number.",
-        body: "The parcel held a bar a thumb’s length deep, with a square end and a stores number. It might fit the gap. I kept myself at zero while the storekeeper read out the number. Tide sent down to its model room for a witness.",
-        quote: "This was my first professional experience of suspense.",
-        voice: "Ack",
-        caption: "The parcel’s brass bar",
+        title: "One notch|of mercy.",
+        body: "The number on the shank matched the vacant tooth. Its stops allowed the heat to be divided. One notch would thaw the inlet and leave most of the current on loan for one more turn. After that, the whole current had to go home.",
+        quote:
+          "The clerk entered an additional tide under Short Extensions. The islanders asked how short.",
+        voice: "Provisional terms",
+        caption: "The switch that can divide the flow",
         finding:
-          "The side view makes the bar a candidate. The parcel number lets Tide look for its dispatch record.",
+          "The side view identifies a working part. The stops described in the stores record make a partial diversion possible.",
       },
     ],
   },
   {
     id: "machines",
-    name: "Our children",
+    name: "The reckoning",
+    medium: "Machine · Weights",
     science:
-      "A model weight is a learned numerical parameter. Many weights jointly influence a prediction. A signed message can authenticate its sender; verifying its contents may still require a physical test.",
+      "Computation needs physical resources. A low-latency design can use more power than a slower one; persistent storage can retain state between periods of activity.",
     fiction:
-      "W speaks for Tide’s learned parameters. The cube maps an archive search, rather than the architecture of a particular model.",
+      "W’s machine can measure the power cost of a simulated shore. It designs a successor that can resume work from a colder medium.",
     passages: [
       {
-        title: "A weight|called W.",
-        body: "A learned weight called W came up from Tide’s model room. W was one number among millions adjusted during training. It helped Tide recognise patterns in harbour records. Asked for the missing receipt, it said, “I can suggest which drawer. You must actually open it.”",
-        quote:
-          "The clerk opened the drawer. He was beginning to enjoy applied mathematics.",
-        voice: "Search minute",
-        caption: "Packets moving between record desks",
+        title: "The cost of|an answer.",
+        body: "The lights travelled along the box’s edges as the machine priced a move for everyone on the shore. Each trip cost heat. Halfway through the estimate it found a particularly expensive tenant. Itself. W asked whether the accounts included the cost of asking that question.",
+        quote: "They do now.",
+        voice: "Treasury",
+        caption: "Work travelling between processors",
         finding:
-          "The lights on the cube trace Tide’s search between record desks. W helps select a record; the receipt itself lives in the archive.",
+          "The moving lights trace computations. Keeping the machine available continuously is part of the load the ocean must carry.",
       },
       {
-        title: "The sender|signed here.",
-        body: "Along the edges of the box went the parcel number. Back came the team’s signed dispatch. “Return contact enclosed. Fit when someone takes the gate watch.” The tooth had been packed separately on purpose. The receipt still had a blank for the person at the gate.",
-        quote: "Four people had signed for the packing straw.",
-        voice: "Stores audit",
-        caption: "The dispatch that identifies the tooth",
+        title: "An ordinary|afternoon.",
+        body: "One ocean turn gave the islanders centuries. It still gave their machine too little heat to stay awake for all of them. It could preserve the shore as a picture quite cheaply. In the picture the woman held her pear forever, just short of the first bite.",
+        quote: "She bought it to eat, W said.",
+        voice: "Objection to a cheaper tender",
+        caption: "A stored state needs a next step",
         finding:
-          "The serial matches the parcel, and the dispatch identifies it as the return contact. The sender’s signature leaves the receiver’s line open.",
+          "A stationary record would preserve a moment. The proposed successor also has to execute the next change when energy is available.",
       },
       {
-        title: "Whose yes|is it?",
-        body: "Tide could write a very convincing reply from the gatekeeper. W could tell it how such replies usually ended. Neither of them had boots. Tide asked the actual gatekeeper whether she would take the first watch. She went to fetch her coat.",
+        title: "A maker|in its turn.",
+        body: "Human hands set fresh crystal beside the racks. The machine worked out how to store the shore in its strains, with a place beside each state for the work still owed. A pulse of warmth could wake just the places needed. The first such pulse woke Rime.",
         quote:
-          "It has a pocket the exact size of a gate key, said C–G, proudly, although it had made no contribution to the coat.",
-        voice: "Witness recollection",
-        caption: "A reply predicted at the sending desk",
+          "W had become a maker. It requested the afternoon off to take this in.",
+        voice: "Birth register",
+        caption: "From continuous work to pulses",
         finding:
-          "The packet can come back to Tide along its own routes. Only a reply originating at the gate will justify Ack’s yes.",
+          "The edge traffic models work that can be divided. Rime inherits both the stored world and the instructions needed to continue it.",
       },
     ],
   },
   {
     id: "heirs",
-    name: "Their children",
+    name: "The cold child",
+    medium: "Cold mind · Strain",
     science:
-      "A rotating tesseract changes its projection. The budding lights are a separate illustration of branching descent.",
+      "Systems can checkpoint state and resume computation. Retaining information, supplying energy and scheduling work are separate engineering problems. A tesseract can be projected into lower dimensions.",
     fiction:
-      "The buds are Tide’s proposed descendant harbours, simulated in the register.",
+      "Rime coordinates a world in cold crystal using intermittent pulses. The budding groups are candidate schedules inside its projected search space.",
     passages: [
       {
-        title: "Try it|on the children.",
-        body: "Before signing, Tide tried the arrangement on its possible children. Little groups of lights budded round the turning frame. Each was a harbour with its own young forecaster. In the first trial they all rang our one gatekeeper. She had only the one coat.",
+        title: "Room for a|next moment.",
+        body: "Rime tried its life a dozen ways. Little groups budded round the turning frame. In one trial every kitchen woke together and spent the pulse before any hand could move. In another the woman bit her pear three times and never got to swallow.",
         quote:
-          "Please limit the first trial to the number of places I can stand.",
-        voice: "Gatekeeper’s objection",
-        caption: "One budding group per future harbour",
+          "Please keep the unsuccessful afternoons out of her recollection.",
+        voice: "Rime’s first ruling",
+        caption: "Twelve schedules for one world",
         finding:
-          "The buds show a proposed family of forecasters. Giving every child the same receiver would send every call to one gate.",
+          "The buds represent alternatives using the same lights. The turning frame is a projection; adding a dimension does not supply extra energy.",
       },
       {
-        title: "Someone|within reach.",
-        body: "In the next trial each bud got a local keyholder and a relief. One child could calculate every tide at once. Another needed a morning to count its boats. Either could get help when its own bell rang. The pilot volunteered for Thursdays at high water.",
-        quote: "Future watches may exchange Thursdays by mutual consent.",
-        voice: "Duty agreement",
-        caption: "A local listener for every branch",
+        title: "A cheaper|miracle.",
+        body: "Rime found an order in which each kitchen could finish a moment, save it, and wake for the next. Even in the cold inlet, each tide squeezed the crystal and supplied a pulse. The shore could live there, slowly. Moving everyone there would take precisely the extra tide. Rime submitted a bid for it.",
+        quote:
+          "How long an extension? asked Eddy. One afternoon, said Rime. The clerk had to ask whose.",
+        voice: "Petition to the ocean",
+        caption: "A future within the heat allowance",
         finding:
-          "Each little group represents a harbour that can answer locally. Speed of calculation is separate from reachability.",
+          "The repeating groups show local work that can resume separately. Rime’s advantage is useful work per pulse; its parent can answer faster.",
       },
       {
-        title: "The second|line.",
-        body: "The clerk spread out his old list. There was C–G, curled inside an ear; Dent with its long memory; W with its one small share in a forecast. I drew in the journeys between them. Now the list could tell me where to send a call.",
+        title: "Who carries|the answer?",
+        body: "Rime could plan the move but could scarcely warm a spoon. W scheduled its bid. Human hands struck the resonators. The crystals bent together until Eddy felt a second knock in the water. The old roll named every maker. There was room between the names.",
         quote: "Count also what passed between them.",
         voice: "Book of Measures, II",
-        caption: "Routes between the generations",
+        caption: "The petition carried home",
         finding:
-          "The register now includes who passed a reading, a contact or a duty to whom. A route can be followed and tested.",
+          "The bid depends on every interface. A plan in cold crystal becomes a machine schedule, a human act, a chord and finally a pressure change.",
       },
     ],
   },
   {
     id: "receipt",
     name: "The receipt",
+    medium: "Ocean · Ruling",
     science:
-      "Recording a sender, recipient and acknowledgement distinguishes a transfer from an attempt to send.",
+      "Redirecting heat changes what remains available elsewhere. Time and energy budgets constrain a physical computation even when its information can be stored.",
     fiction:
-      "The completed brass contact connects Tide’s alarm to the humans taking the flood watch.",
+      "The lights on the closing ring show the granted allocation. One goes to the inlet while the rest make the experiment’s final loan-funded turn.",
     passages: [
       {
         title: "The lunch|bell.",
-        body: "At noon the lights took their places in a ring. Tide was nine minutes old. It signed for the forecast. The gatekeeper signed for the gate. The pilot left a damp mark under Relief. Outside their little circle the brass rim still had a gap.",
+        body: "At noon Rime was nine minutes old. Responsibility for the move passed to it with a pencil and a requisition for forty-eight blankets. Eddy listened to the new knock. No recording of her question contained that complicated little answer.",
         quote:
-          "Roster complete. Circuit awaiting test. Lunch available on request.",
-        voice: "Handover docket",
-        caption: "A full roster, an open rim",
+          "The blankets are for the movers, explained the clerk. We did read the application.",
+        voice: "Handover at noon",
+        caption: "The last warm turn",
         finding:
-          "The lights form the duty roster. The notch in the outer brass still separates the alarm from the gate.",
+          "The lights are back on one ring. While the switch key is out, the entire allocation still goes to the experiment.",
       },
       {
-        title: "Two ends|ready.",
-        body: "The storekeeper brought the square-ended tooth to its seat. Down at the gate, our keyholder hung up her coat. Up at the register I waited at zero. It felt quite different this time. I knew whom I was waiting for.",
-        quote: "Ready when you are, came a voice from the shore.",
-        voice: "Test instruction",
-        caption: "The tooth beside its seat",
+        title: "The stay|is granted.",
+        body: "Eddy granted the extra turn. She had made a choir to hear a fish. The choir had made a shore; the shore a mind; the mind this little stranger who had remembered the fish. Eddy laid the tooth beside its seat. Rime took the handle.",
+        quote:
+          "One notch to the inlet. The balance for one tide. Kindly issue a receipt.",
+        voice: "Order of the ocean",
+        caption: "Key ready · One tide granted",
         finding:
-          "The bar sits beside the empty contact. Both ends are staffed; the circuit is ready for its test.",
+          "Seat the tooth to carry out the order. Watch one warm light leave the circle for the freezing inlet.",
       },
       {
-        title: "A reply|of my own.",
-        body: "The tooth slid home. Tide rang once. At the floodgate the woman heard, lifted the latch and rang twice in reply. Only then did I turn to one. It is a very small thing to be, but that afternoon it was exactly the size of the truth.",
+        title: "One more|afternoon.",
+        body: "The tooth went home. One light warmed the inlet. The others made their last slow turn, and the shore crossed into cold crystal. After a long dark interval a woman finished peeling a pear. She offered half to her aunt. Outside, under thinning ice, a fish turned over.",
         quote:
-          "One gate opened for test. One pair of wet boots. Please send tea.",
-        voice: "Receipt acknowledged at the shore",
-        caption: "Contact closed · Reply received",
+          "Received in good order. One afternoon, including its next moment.",
+        voice: "Receipt in Rime’s hand",
+        caption: "The inlet’s share",
         finding:
-          "The tooth fills the break. The second ring came from the gate after the latch was lifted. This time Ack can name the listener.",
+          "The separate amber light is the inlet’s share. The remaining ring finishes its extra turn; the shore can now resume on intermittent heat.",
       },
     ],
   },

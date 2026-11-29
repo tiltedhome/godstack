@@ -1,5 +1,11 @@
 import { sky } from "./sky.js";
-import { drawConstellation, position } from "./constellation.js";
+import {
+  drawConstellation,
+  inlet,
+  lastTurnSeconds,
+  position,
+  receiptPosition,
+} from "./constellation.js";
 // Orthographic drawing of the same engraved wheel in each deposition.
 const tau = 2 * Math.PI,
   cos = Math.cos,
@@ -15,6 +21,8 @@ export function instrument(canvas, diagram, onRead) {
     flat = !ctx,
     phase = 0,
     inscription = "",
+    receiptAge = null,
+    startPhase = 0,
     signal = 1,
     drift = 0,
     anim = 0,
@@ -191,9 +199,16 @@ export function instrument(canvas, diagram, onRead) {
         return '<path d="' + face(0, 0) + face(offset, lift) + edges + '"/>';
       };
       const lines = Array.from({ length: 48 }, (_, i) => {
-        const [x, y] = project(...position(stage, i, 0));
+        const [x, y] = project(
+          ...(receiptAge === null
+            ? position(stage, i, 0)
+            : receiptPosition(i, 0, lastTurnSeconds)),
+        );
         return [128 + x * 0.57, 99 + y * 0.57].join(",");
-      }).join(" ");
+      })
+        .slice(receiptAge === null ? 0 : 1)
+        .join(" ");
+      const [ix, iy] = project(...inlet);
       const dash = stage === 7 && passage === 2 ? "none" : "445 14";
       diagram.innerHTML =
         '<svg viewBox="0 0 256 190" aria-label="Simplified instrument diagram"><g transform="translate(128 95) scale(' +
@@ -215,6 +230,15 @@ export function instrument(canvas, diagram, onRead) {
               : "")) +
         (stage === 7 && passage === 1
           ? '<rect x="207" y="77" width="6" height="13" fill="#d8b677"/>'
+          : "") +
+        (stage === 7
+          ? '<circle aria-label="Inlet" cx="' +
+            (128 + ix * 0.57) +
+            '" cy="' +
+            (99 + iy * 0.57) +
+            '" r="4" stroke="#8cd6de" fill="' +
+            (receiptAge === null ? "none" : "#ffad52") +
+            '"/>'
           : "") +
         "</g></svg>";
       return;
@@ -386,7 +410,28 @@ export function instrument(canvas, diagram, onRead) {
       path(arc(r, -1, 0, tau), r === 160 ? "#8d80555c" : "#b7a47199", 0.65);
     core(oldStage, 1 - blend);
     core(stage, blend);
-    drawConstellation(ctx, project, oldStage, stage, blend, phase, signal);
+    if (stage === 7) {
+      const [x, y] = project(...inlet);
+      ctx.beginPath();
+      ctx.arc(x, y, 6, 0, tau);
+      ctx.strokeStyle = "#92cecf";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.fillStyle = "#c6dddd";
+      ctx.font = "6px monospace";
+      ctx.fillText("INLET", x + 8, y);
+    }
+    drawConstellation(
+      ctx,
+      project,
+      oldStage,
+      stage,
+      blend,
+      phase,
+      signal,
+      receiptAge,
+      startPhase,
+    );
     if (signal < 1) {
       ctx.save();
       ctx.globalAlpha = 0.65 * (1 - signal);
@@ -447,6 +492,8 @@ export function instrument(canvas, diagram, onRead) {
     }
     const dt = Math.min((now - last) / 1000, 0.06);
     last = now;
+    if (receiptAge !== null)
+      receiptAge = Math.min(lastTurnSeconds, receiptAge + dt);
     signal = Math.min(1, signal + dt / 2.2);
     if (mix < 1) mix = Math.min(1, mix + dt / 1.8);
     if (!pointers.size) phase += dt * 0.44;
@@ -519,6 +566,7 @@ export function instrument(canvas, diagram, onRead) {
   motion.onchange = () => {
     signal = 1;
     drift = 0;
+    if (motion.matches && receiptAge !== null) receiptAge = lastTurnSeconds;
     mix = 1;
     update();
   };
@@ -542,12 +590,16 @@ export function instrument(canvas, diagram, onRead) {
         if (p === 0) angle = 0;
         else if (Math.abs(sin(angle)) < 0.3) angle = 0.72;
       }
+      if (s === 7 && p === 2) {
+        startPhase = phase;
+        receiptAge = motion.matches || flat ? lastTurnSeconds : 0;
+      } else receiptAge = null;
       stage = s;
       passage = p;
       update();
     },
     signal() {
-      if (!motion.matches && !flat && stage !== 4) {
+      if (!motion.matches && !flat && stage !== 4 && receiptAge === null) {
         signal = 0;
         update();
       }
@@ -558,6 +610,7 @@ export function instrument(canvas, diagram, onRead) {
     },
     flat() {
       flat = ctx ? !flat : true;
+      if (flat && receiptAge !== null) receiptAge = lastTurnSeconds;
       update();
       return flat;
     },
