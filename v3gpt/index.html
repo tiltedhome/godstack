@@ -23,9 +23,17 @@
           >Department of<br />Unintended Consequences</span
         >
         <nav>
-          <a href="#index" id="indexLink" aria-label="Movement index"
-            ><i data-icon="list"></i><span>Movement index</span></a
-          ><button id="notes"><i data-icon="book"></i>Field notes</button>
+          <button
+            id="indexLink"
+            aria-label="Movement index"
+            aria-controls="index"
+            aria-expanded="false"
+          >
+            <i data-icon="list"></i><span>Movement index</span>
+          </button>
+          <button id="notes" aria-controls="fieldNotes" aria-expanded="false">
+            <i data-icon="book"></i>Field notes
+          </button>
         </nav>
       </div>
     </header>
@@ -34,10 +42,14 @@
         <span><b class="live"></b> Hearing in session</span
         ><span id="clock"></span>
       </div>
-      <div class="spread">
+      <div class="spread" id="hearing">
+        <div class="compact-switch" role="group" aria-label="Passage view">
+          <button id="showText" aria-pressed="true">Read passage</button>
+          <button id="showExhibit" aria-pressed="false">Examine exhibit</button>
+        </div>
         <article>
           <div class="kicker" id="kicker"></div>
-          <h1 id="title"></h1>
+          <h1 id="title" tabindex="-1"></h1>
           <p id="testimony"></p>
           <blockquote>
             <span class="quote">“</span>
@@ -46,12 +58,6 @@
               <cite id="voice"></cite>
             </div>
           </blockquote>
-          <div class="reading">
-            <a class="primary" id="next"></a
-            ><button id="copy" title="Copy passage link">
-              <i data-icon="link"></i><span>Passage link</span>
-            </button>
-          </div>
         </article>
         <section class="exhibit" aria-labelledby="plate">
           <div class="glass">
@@ -78,16 +84,33 @@
           <p id="finding" role="status" hidden></p>
         </section>
       </div>
-      <section id="index" aria-labelledby="movementHeading">
+      <section hidden id="index" aria-labelledby="movementHeading">
         <div class="indexhead">
           <h2 id="movementHeading">The eight movements</h2>
           <span id="progress"></span>
         </div>
         <div id="movements"></div>
       </section>
+      <section hidden id="fieldNotes" aria-labelledby="notesHeading">
+        <div class="indexhead"><h2 id="notesHeading">Field notes</h2></div>
+        <h3>Established science</h3>
+        <p id="science"></p>
+        <h3>Fictional cosmology</h3>
+        <p id="fiction"></p>
+      </section>
       <footer>
-        <span>Godstack / Hearing record</span>
+        <button hidden id="resume">← Back to passage</button>
         <div id="passages"></div>
+        <div class="reading">
+          <a class="primary" id="next"></a
+          ><button
+            id="copy"
+            aria-label="Copy passage link"
+            title="Copy passage link"
+          >
+            <i data-icon="link"></i><span>Passage link</span>
+          </button>
+        </div>
       </footer>
     </main>
     <dialog>

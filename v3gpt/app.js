@@ -29,7 +29,15 @@ let m = 0,
   tilting = false;
 const address = (m, p) => "#" + movements[m].id + "/" + (p + 1);
 const apparatus = instrument($("canvas"), $("#diagram"), reveal);
+function selectExhibit(open) {
+  $("#hearing").classList.toggle("examining", open);
+  $("#showText").setAttribute("aria-pressed", String(!open));
+  $("#showExhibit").setAttribute("aria-pressed", String(open));
+}
+$("#showText").onclick = () => selectExhibit(false);
+$("#showExhibit").onclick = () => selectExhibit(true);
 function read() {
+  selectExhibit(false);
   const [id, n] = location.hash.slice(1).split("/");
   m = Math.max(
     0,
@@ -45,7 +53,10 @@ function read() {
   $("#title").innerHTML = parts[0] + " <br><em>" + parts[1] + "</em>";
   $("#testimony").textContent = body;
   $("#aside").textContent = quote;
-  $("#aside").classList.toggle("scripture", voice.startsWith("Book of Measures"));
+  $("#aside").classList.toggle(
+    "scripture",
+    voice.startsWith("Book of Measures"),
+  );
   $("#voice").textContent = "— " + voice;
   $("#clock").innerHTML =
     icon("time") +
@@ -92,6 +103,9 @@ function read() {
           "</a>",
       )
       .join("");
+  $("#science").textContent = item.science;
+  $("#fiction").textContent = item.fiction;
+  showSection("hearing");
   $("#finding").hidden = true;
   inspections = 0;
   apparatus.set(m, p);
@@ -125,23 +139,36 @@ function modal(title, html) {
   $("#modalBody").innerHTML = html;
   $("dialog").showModal();
 }
-$("#notes").onclick = () => {
-  const item = movements[m];
-  modal(
-    "Field notes",
-    "<h3>Established science</h3><p>" +
-      item.science +
-      "</p><h3>Fictional cosmology</h3><p>" +
-      item.fiction +
-      "</p>",
-  );
+const sectionControls = { index: $("#indexLink"), fieldNotes: $("#notes") };
+function showSection(id) {
+  for (const [panel, button] of Object.entries(sectionControls)) {
+    const open = panel === id;
+    $("#" + panel).hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  }
+  $("#hearing").hidden = id !== "hearing";
+  $("#resume").hidden = id === "hearing";
+  $(".reading").hidden = id !== "hearing";
+  const current = $("#" + id);
+  current.scrollTop = 0;
+}
+for (const [id, button] of Object.entries(sectionControls)) {
+  button.onclick = () => showSection($("#" + id).hidden ? id : "hearing");
+}
+$("#resume").onclick = () => {
+  showSection("hearing");
+  $("#title").focus();
 };
+// Following the current passage produces no hashchange event.
+document.querySelector("main").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (link && link.hash === location.hash) {
+    showSection("hearing");
+    $("#title").focus();
+  }
+});
+$(".brand").addEventListener("click", () => showSection("hearing"));
 $("#close").onclick = () => $("dialog").close();
-$("#indexLink").onclick = (e) => {
-  e.preventDefault();
-  $("#index").scrollIntoView();
-  $("#movements a[aria-current]").focus({ preventScroll: true });
-};
 $("#copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.href);
