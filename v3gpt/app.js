@@ -108,7 +108,7 @@ function read() {
   showSection("hearing");
   $("#finding").hidden = true;
   inspections = 0;
-  apparatus.set(m, p);
+  apparatus.set(m, p, quote);
   measurement();
   document.title = parts.join(" ") + " · Godstack";
   $("#announce").textContent = item.name + ", passage " + (p + 1);
@@ -117,6 +117,7 @@ function measurement() {
   $("#scale").textContent = "× " + apparatus.scale.toFixed(2);
 }
 function reveal(action) {
+  if (action === "inspect") apparatus.signal();
   let item = movements[m],
     e = item.evidence;
   let line =
