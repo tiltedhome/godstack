@@ -12,6 +12,7 @@ export function instrument(canvas, diagram, onRead) {
     tilt = 0,
     flat = !ctx,
     phase = 0,
+    drift = 0,
     anim = 0,
     oldStage = 0,
     mix = 1,
@@ -22,7 +23,7 @@ export function instrument(canvas, diagram, onRead) {
     moved = false;
   function project(x, y, z = 0) {
     const a = angle - 0.31,
-      b = 0.83 + tilt,
+      b = 0.83 + tilt + drift,
       u = x * cos(a) - y * sin(a),
       v = x * sin(a) + y * cos(a);
     return [
@@ -384,16 +385,18 @@ export function instrument(canvas, diagram, onRead) {
     const dt = Math.min((now - last) / 1000, 0.06);
     last = now;
     if (mix < 1) mix = Math.min(1, mix + dt * 2.5);
-    if (stage >= 5) phase += dt * 0.17;
+    if (!pointers.size) phase += dt * 0.17;
+    // Keep the disputed outlines face-on until the reader turns the exhibit.
+    drift = stage === 4 ? 0 : 0.045 * sin(phase * 1.8);
     render();
-    if (!document.hidden && !motion.matches && !flat && (mix < 1 || stage >= 5))
+    if (!document.hidden && !motion.matches && !flat)
       anim = requestAnimationFrame(frame);
   }
   function update() {
     cancelAnimationFrame(anim);
     anim = 0;
     render();
-    if (!flat && !motion.matches && !document.hidden && (mix < 1 || stage >= 5))
+    if (!flat && !motion.matches && !document.hidden)
       anim = requestAnimationFrame(frame);
   }
   function rotate(delta = 0.5) {
@@ -450,6 +453,7 @@ export function instrument(canvas, diagram, onRead) {
   diagram.onclick = () => onRead("inspect");
   new ResizeObserver(update).observe(canvas.parentNode);
   motion.onchange = () => {
+    drift = 0;
     mix = 1;
     update();
   };
@@ -458,6 +462,7 @@ export function instrument(canvas, diagram, onRead) {
     set(s, p) {
       if (stage !== s) {
         oldStage = stage;
+        drift = 0;
         mix = motion.matches ? 1 : 0;
         angle = 0;
         tilt = 0;

@@ -533,3 +533,20 @@ dialog::backdrop {
     font-size: 0.65rem;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scripture {
+    background: linear-gradient(105deg, var(--ink) 34%, var(--brass) 50%, var(--ink) 66%);
+    background-size: 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: scripture-light 4s ease-in-out 1 both;
+  }
+  @keyframes scripture-light {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+  }
+}
+@media (forced-colors: active) {
+  .scripture { color: CanvasText; }
+}

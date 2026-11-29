@@ -77,3 +77,20 @@ test("denied tilt, reduced motion and the 2D objection preserve the evidence", a
   await page.locator("#zoom").click();
   await expect(page.locator("#scale")).toHaveText("× 1.35");
 });
+
+test("scripture and instrument share one document and respect reduced motion", async ({page}) => {
+  await page.goto("https://hearing.test/#summons/2");
+  const canvas = await page.locator("canvas").elementHandle();
+  await page.locator("#next").click();
+  await expect(page.locator(".scripture")).toHaveText("Count each maker once.");
+  expect(await canvas!.evaluate(el => el === document.querySelector("canvas"))).toBe(true);
+  const frame = () => canvas!.evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  const opening = await frame();
+  await expect.poll(frame).not.toBe(opening);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator(".scripture")).toHaveCSS("animation-name", "none");
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  const still = await frame();
+  await page.waitForTimeout(150);
+  expect(await frame()).toBe(still);
+});

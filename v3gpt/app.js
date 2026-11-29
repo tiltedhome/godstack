@@ -45,6 +45,7 @@ function read() {
   $("#title").innerHTML = parts[0] + " <br><em>" + parts[1] + "</em>";
   $("#testimony").textContent = body;
   $("#aside").textContent = quote;
+  $("#aside").classList.toggle("scripture", voice.startsWith("Book of Measures"));
   $("#voice").textContent = "— " + voice;
   $("#clock").innerHTML =
     icon("time") +
