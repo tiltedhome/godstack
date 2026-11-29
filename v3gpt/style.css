@@ -716,3 +716,70 @@ footer a {
     max-height: 37dvh;
   }
 }
+
+/* The instrument and its manuscript share the night palette of the orrery. */
+:root {
+  color-scheme: dark;
+  --paper: #141923;
+  --ink: #f3ecda;
+  --sub: #b7b8b3;
+  --rule: #42494b;
+  --brass: #e0bd7e;
+}
+body {
+  background: radial-gradient(
+    ellipse at 77% 44%,
+    #253438 0%,
+    #17202a 39%,
+    #121621 83%
+  );
+}
+header {
+  background: #111720b8;
+}
+.bar nav button {
+  border-color: #62665f;
+}
+h1 em {
+  color: #e6c68b;
+}
+.live {
+  background: #a7c7a2;
+}
+.primary {
+  background: #ddc191;
+  color: #1e2425;
+}
+.reading .primary:hover {
+  background: #f1d7a9;
+  color: #101a20;
+}
+.exhibit {
+  border-color: #6d6a58;
+  background: #1a262a;
+  box-shadow: 0 7px 28px #0811154d;
+}
+#movements a {
+  background: #1a242a;
+}
+#movements small {
+  color: #beb9a6;
+}
+#movements a[aria-current] {
+  background: #35423e;
+  color: var(--ink);
+}
+.controls button:hover,
+.bar nav button:hover,
+footer a:hover {
+  color: #ecd59e;
+}
+.bar button[aria-expanded="true"]:hover {
+  color: #242722;
+}
+dialog {
+  background: #1a222b;
+}
+dialog::backdrop {
+  background: #070d18b5;
+}

@@ -1,3 +1,5 @@
+import { sky } from "./sky.js";
+import { drawConstellation } from "./constellation.js";
 // Orthographic drawing of the same engraved wheel in each deposition.
 const tau = 2 * Math.PI,
   cos = Math.cos,
@@ -12,6 +14,8 @@ export function instrument(canvas, diagram, onRead) {
     tilt = 0,
     flat = !ctx,
     phase = 0,
+    inscription = "",
+    signal = 1,
     drift = 0,
     anim = 0,
     oldStage = 0,
@@ -95,6 +99,9 @@ export function instrument(canvas, diagram, onRead) {
         for (let k = 0; k < 4; k++) path([f[k], g[k]], "#d8ad75", 1);
       }
     } else {
+      ctx.save();
+      // The engraved rose recedes as the later witnesses take the stand.
+      ctx.globalAlpha *= s < 2 ? 1 : .3;
       const petalCount = s === 1 ? 7 : 5;
       for (let p = 0; p < petalCount; p++) {
         const a = (tau * p) / petalCount;
@@ -104,7 +111,11 @@ export function instrument(canvas, diagram, onRead) {
           return project(
             r * cos(a) - spread * sin(a),
             r * sin(a) + spread * cos(a),
-            15 + 54 * sin(Math.PI * u) * (0.88 - 0.52 * v * v) + 8 * u,
+            15 +
+              (46 + 10 * sin(phase + a)) *
+                sin(Math.PI * u) *
+                (0.88 - 0.52 * v * v) +
+              8 * u,
           );
         }
         const boundary = [
@@ -125,6 +136,7 @@ export function instrument(canvas, diagram, onRead) {
             0.48,
           );
       }
+      ctx.restore();
       // Meridians spring above and below the engraved equator.
       for (let k = 0; k < 13; k++)
         path(
@@ -228,6 +240,37 @@ export function instrument(canvas, diagram, onRead) {
     glow.addColorStop(1, "#0d171a");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
+    const blend = mix * mix * (3 - 2 * mix);
+    const skyWidth = w * 1.15,
+      skyHeight = h * 1.15;
+    const skyX = (w - skyWidth) * 0.5 + w * 0.025 * sin(phase * 0.5);
+    const skyY = (h - skyHeight) * 0.5 + h * 0.02 * cos(phase * 0.4);
+    ctx.save();
+    if (blend < 1)
+      ctx.drawImage(sky(oldStage), skyX, skyY, skyWidth, skyHeight);
+    ctx.globalAlpha = blend;
+    ctx.drawImage(sky(stage), skyX, skyY, skyWidth, skyHeight);
+    ctx.restore();
+    // A manuscript sits behind the moving instrument, like the verses in v4.
+    ctx.save();
+    ctx.translate(w * 0.05, h * 0.18);
+    ctx.fillStyle = "rgba(224,200,150,.43)";
+    ctx.font =
+      "italic " +
+      Math.max(17, Math.min(28, w * 0.046)) +
+      "px Instrument, Georgia, serif";
+    let line = "",
+      row = 0;
+    const words = inscription.split(/\s+/);
+    for (const word of words) {
+      const next = line ? line + " " + word : word;
+      if (line && ctx.measureText(next).width > w * 0.88) {
+        ctx.fillText(line, 0, row++ * h * 0.105);
+        line = word;
+      } else line = next;
+    }
+    ctx.fillText(line, 0, row * h * 0.105);
+    ctx.restore();
     for (let x = 12; x < w; x += 24)
       path(
         [
@@ -277,7 +320,8 @@ export function instrument(canvas, diagram, onRead) {
       }
     }
     ctx.translate(w * 0.5 + viewX, h * 0.52);
-    const f = Math.min(w / 404, h / 280) * scale;
+    const f =
+      Math.min(w / 404, h / 280) * scale * (1 - 0.19 * sin(Math.PI * blend));
     ctx.scale(f, f);
     const gap = 0.105,
       missingTooth = -tau / 12,
@@ -335,8 +379,16 @@ export function instrument(canvas, diagram, onRead) {
     band(115, 110, 1, 0, tau, gold, "#c4b27b");
     for (let r of [91, 96, 103, 119, 123, 160])
       path(arc(r, -1, 0, tau), r === 160 ? "#8d80555c" : "#b7a47199", 0.65);
-    core(oldStage, 1 - mix);
-    core(stage, mix);
+    core(oldStage, 1 - blend);
+    core(stage, blend);
+    drawConstellation(ctx, project, oldStage, stage, blend, phase, signal);
+    if (signal < 1) {
+      ctx.save();
+      ctx.globalAlpha = .65 * (1 - signal);
+      ctx.setLineDash([2, 4]);
+      path(arc(12 + signal * 141, 2, 0, tau), "#f1cf8d", 1);
+      ctx.restore();
+    }
     // Arch above the dial, with rivets at the ends.
     function arch(r) {
       return samples(100, (t) => {
@@ -384,19 +436,20 @@ export function instrument(canvas, diagram, onRead) {
     }
     const dt = Math.min((now - last) / 1000, 0.06);
     last = now;
-    if (mix < 1) mix = Math.min(1, mix + dt * 2.5);
-    if (!pointers.size) phase += dt * 0.17;
+    signal = Math.min(1, signal + dt / 2.2);
+    if (mix < 1) mix = Math.min(1, mix + dt / 1.8);
+    if (!pointers.size) phase += dt * 0.44;
     // Keep the disputed outlines face-on until the reader turns the exhibit.
     drift = stage === 4 ? 0 : 0.045 * sin(phase * 1.8);
     render();
-    if (!document.hidden && !motion.matches && !flat)
+    if (!document.hidden && !motion.matches && !flat && canvas.clientWidth)
       anim = requestAnimationFrame(frame);
   }
   function update() {
     cancelAnimationFrame(anim);
     anim = 0;
     render();
-    if (!flat && !motion.matches && !document.hidden)
+    if (!flat && !motion.matches && !document.hidden && canvas.clientWidth)
       anim = requestAnimationFrame(frame);
   }
   function rotate(delta = 0.5) {
@@ -453,13 +506,16 @@ export function instrument(canvas, diagram, onRead) {
   diagram.onclick = () => onRead("inspect");
   new ResizeObserver(update).observe(canvas.parentNode);
   motion.onchange = () => {
+    signal = 1;
     drift = 0;
     mix = 1;
     update();
   };
   document.addEventListener("visibilitychange", update);
   return {
-    set(s, p) {
+    set(s, p, text) {
+      inscription = text;
+      signal = 1;
       if (stage !== s) {
         oldStage = stage;
         drift = 0;
@@ -471,6 +527,12 @@ export function instrument(canvas, diagram, onRead) {
       stage = s;
       passage = p;
       update();
+    },
+    signal() {
+      if (!motion.matches && !flat && stage !== 4) {
+        signal = 0;
+        update();
+      }
     },
     rotate,
     zoom() {
