@@ -30,7 +30,9 @@ test("the title, testimony and working exhibit fit the opening phone view", asyn
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     await page.getByRole("button", { name: "Inspect", exact: true }).click();
-    await expect(page.locator("#finding")).toContainText("Twenty-three");
+    await expect(page.locator("#finding")).toContainText(
+      "All five lobes draw on the same current",
+    );
   }
 });
 
@@ -151,30 +153,27 @@ test("short phones switch between reading and examining in place", async ({
   );
 });
 
-test("Ack's readout and the tooth agree with the evidence on direct passage links", async ({
+test("seating the switch key grants the inlet its share in the reduced diagram", async ({
   page,
 }) => {
-  await page.goto("https://hearing.test/#dolphin/3");
-  await expect(page.locator("#ack")).toHaveText("ACK 0 · Waiting");
-  await page.locator("#inspect").click();
-  await expect(page.locator("#finding")).toContainText("loop returns");
-  for (const [passage, caption] of [
-    [2, "The tooth beside its seat"],
-    [3, "Contact closed · Reply received"],
-  ] as const) {
-    await page.goto("https://hearing.test/#receipt/" + passage);
-    await expect(page.locator("#plate")).toHaveText(caption);
-    await expect(page.locator("#ack")).toHaveText(
-      passage === 2 ? "ACK 0 · Waiting" : "ACK 1 · Heard",
-    );
-    if (!(await page.locator("#diagram").isVisible())) {
-      await page.locator("#options").click();
-      await page.locator("#flat").click();
-      await page.locator("#close").click();
-    }
-    await expect(page.locator("#diagram circle").first()).toHaveAttribute(
-      "stroke-dasharray",
-      passage === 2 ? "445 14" : "none",
-    );
-  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("https://hearing.test/#receipt/2");
+  await page.locator("#options").click();
+  await page.locator("#flat").click();
+  await page.locator("#close").click();
+  const inlet = page.locator('#diagram [aria-label="Inlet"]');
+  await expect(inlet).toHaveAttribute("fill", "none");
+  await page.getByRole("link", { name: "Seat the tooth" }).click();
+  await expect(page.locator("#plate")).toHaveText("The inlet’s share");
+  await expect(inlet).toHaveAttribute("fill", "#ffad52");
+  await expect(page.locator("#diagram circle").first()).toHaveAttribute(
+    "stroke-dasharray",
+    "none",
+  );
+  await page.goBack();
+  await expect(inlet).toHaveAttribute("fill", "none");
+  await page.goto("https://hearing.test/#receipt/3");
+  await expect(page.locator("#testimony")).toContainText(
+    "One light warmed the inlet",
+  );
 });

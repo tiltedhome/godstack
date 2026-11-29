@@ -63,17 +63,17 @@ function read() {
   $("#clock svg").style.width = "13px";
   $("#clock svg").style.height = "13px";
   $("#plate").textContent = caption;
-  // Ack records a reply from the gate, including the erroneous echo at the start.
-  const acknowledged = m === 0 || (m === 1 && p < 2) || (m === 7 && p === 2);
-  $("#ack").textContent = acknowledged ? "ACK 1 · Heard" : "ACK 0 · Waiting";
+  $("#medium").textContent = item.medium;
   $("#fig").textContent =
     "FIG. " + String.fromCharCode(65 + m) + " / " + pad(p + 1);
   $("#next").innerHTML =
     (m === 7 && p === 2
       ? "Return to summons"
-      : p === 2
-        ? "Next movement"
-        : "Next passage") + icon("arrow");
+      : m === 7 && p === 1
+        ? "Seat the tooth"
+        : p === 2
+          ? "Next movement"
+          : "Next passage") + icon("arrow");
   $("#next svg").style.width = "17px";
   $("#next").href = address((m + Math.floor((p + 1) / 3)) % 8, (p + 1) % 3);
   $("#progress").textContent = pad(m + 1) + " / 08";
@@ -111,7 +111,7 @@ function read() {
   $("#finding").hidden = true;
   apparatus.set(m, p, quote);
   measurement();
-  document.title = parts.join(" ") + " · Godstack";
+  document.title = parts.join(" ") + " · Stay of Execution · Godstack";
   $("#announce").textContent = item.name + ", passage " + (p + 1);
 }
 function measurement() {
@@ -122,7 +122,7 @@ function reveal(action) {
   const finding = movements[m].passages[p].finding;
   $("#finding").textContent =
     m === 4 && action === "rotate" && apparatus.turned
-      ? "A second face comes into view on the right. The left gauge stays flat."
+      ? "A second face comes into view on the right. The survey plate stays flat."
       : finding;
   $("#finding").hidden = false;
   measurement();
