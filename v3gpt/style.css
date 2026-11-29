@@ -536,17 +536,183 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .scripture {
-    background: linear-gradient(105deg, var(--ink) 34%, var(--brass) 50%, var(--ink) 66%);
+    background: linear-gradient(
+      105deg,
+      var(--ink) 34%,
+      var(--brass) 50%,
+      var(--ink) 66%
+    );
     background-size: 300% 100%;
     background-clip: text;
     color: transparent;
     animation: scripture-light 4s ease-in-out 1 both;
   }
   @keyframes scripture-light {
-    from { background-position: 100% 0; }
-    to { background-position: 0% 0; }
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0% 0;
+    }
   }
 }
 @media (forced-colors: active) {
-  .scripture { color: CanvasText; }
+  .scripture {
+    color: CanvasText;
+  }
+}
+
+/* Reserve one viewport for the hearing. Only the selected section uses the middle row. */
+[hidden] {
+  display: none !important;
+}
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+main {
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+#hearing,
+#index,
+#fieldNotes {
+  grid-row: 2;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#hearing {
+  padding: clamp(10px, 2vh, 24px) 0;
+}
+.glass {
+  max-height: 54dvh;
+}
+footer {
+  grid-row: 3;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+}
+footer .reading {
+  gap: 8px;
+}
+footer a {
+  text-transform: none;
+}
+#resume {
+  font: 0.74rem var(--mono);
+  min-height: 44px;
+}
+#fieldNotes {
+  padding-bottom: 12px;
+}
+#fieldNotes h3 {
+  font: 0.85rem var(--mono);
+  color: var(--brass);
+}
+#fieldNotes p {
+  max-width: 60ch;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.bar button[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 680px) {
+  #indexLink span,
+  #copy span {
+    display: none;
+  }
+  .bar nav {
+    gap: 5px;
+  }
+  #hearing {
+    justify-content: safe center;
+  }
+  .exhibit {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 min-content;
+    max-height: 90vw;
+    margin-top: 10px;
+  }
+  .glass {
+    flex: 1 0 106px;
+    min-height: 106px;
+    aspect-ratio: auto;
+  }
+  .controls {
+    flex: none;
+    min-height: 40px;
+    padding-block: 2px;
+  }
+  blockquote {
+    margin: 10px 0 0;
+    padding-top: 8px;
+  }
+  blockquote p {
+    line-height: 1.32;
+  }
+  #title {
+    margin: 7px 0;
+  }
+  .folio {
+    padding: 8px 0;
+  }
+  #finding {
+    padding: 6px 10px;
+  }
+  footer {
+    gap: 4px;
+  }
+  footer .primary {
+    padding: 11px 9px;
+  }
+  #copy {
+    min-width: 30px;
+    min-height: 40px;
+  }
+  #passages a {
+    padding: 7px 4px;
+  }
+}
+.compact-switch {
+  display: none;
+}
+@media (max-width: 680px) and (max-height: 740px) {
+  #hearing {
+    justify-content: flex-start;
+  }
+  .compact-switch {
+    display: flex;
+    order: -1;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .compact-switch button {
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 6px 10px;
+    font: 0.72rem var(--mono);
+  }
+  .compact-switch [aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  #hearing:not(.examining) .exhibit,
+  #hearing.examining article {
+    display: none;
+  }
+  #hearing.examining .exhibit {
+    margin-top: 0;
+  }
+  #hearing.examining .glass {
+    max-height: 37dvh;
+  }
 }

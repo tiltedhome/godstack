@@ -43,8 +43,10 @@ test("each passage has its own link, title, field note and next passage", async 
     await expect(page.locator("#title")).not.toBeEmpty();
     seen.add(page.url());
     await page.locator("#notes").click();
-    await expect(page.getByRole("dialog")).toContainText("Established science");
-    await page.locator("#close").click();
+    await expect(page.locator("#fieldNotes")).toContainText(
+      "Established science",
+    );
+    await page.locator("#resume").click();
     const next = await page.locator("#next").getAttribute("href");
     await page.locator("#next").click();
     await expect(page).toHaveURL("https://hearing.test/" + next);
@@ -78,19 +80,73 @@ test("denied tilt, reduced motion and the 2D objection preserve the evidence", a
   await expect(page.locator("#scale")).toHaveText("× 1.35");
 });
 
-test("scripture and instrument share one document and respect reduced motion", async ({page}) => {
+test("scripture and instrument share one document and respect reduced motion", async ({
+  page,
+}) => {
   await page.goto("https://hearing.test/#summons/2");
   const canvas = await page.locator("canvas").elementHandle();
   await page.locator("#next").click();
   await expect(page.locator(".scripture")).toHaveText("Count each maker once.");
-  expect(await canvas!.evaluate(el => el === document.querySelector("canvas"))).toBe(true);
-  const frame = () => canvas!.evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  expect(
+    await canvas!.evaluate((el) => el === document.querySelector("canvas")),
+  ).toBe(true);
+  const frame = () =>
+    canvas!.evaluate((el) => (el as HTMLCanvasElement).toDataURL());
   const opening = await frame();
   await expect.poll(frame).not.toBe(opening);
-  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".scripture")).toHaveCSS("animation-name", "none");
-  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
   const still = await frame();
   await page.waitForTimeout(150);
   expect(await frame()).toBe(still);
+});
+
+test("the hearing fits the screen and the reference sections replace each other", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("https://hearing.test/");
+  await page.evaluate(() => document.fonts.ready);
+  for (let passage = 0; passage < 24; passage++) {
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight),
+    ).toBe(844);
+    expect(
+      await page
+        .locator("#hearing")
+        .evaluate((el) => el.scrollHeight - el.clientHeight),
+    ).toBeLessThanOrEqual(1);
+    await page.locator("#next").click();
+  }
+  await page.locator("#indexLink").click();
+  await expect(page.locator("#hearing")).toBeHidden();
+  await expect(page.locator("#index")).toBeVisible();
+  await page.locator("#notes").click();
+  await expect(page.locator("#index")).toBeHidden();
+  await expect(page.locator("#fieldNotes")).toBeVisible();
+  await page.locator("#resume").click();
+  await expect(page.locator("#hearing")).toBeVisible();
+});
+
+test("short phones switch between reading and examining in place", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("https://hearing.test/");
+  await expect(page.locator("#testimony")).toBeVisible();
+  await page.locator("#showExhibit").click();
+  await expect(page.locator("#testimony")).toBeHidden();
+  await page.locator("#inspect").click();
+  await expect(page.locator("#finding")).toBeInViewport();
+  await page.locator("#showText").click();
+  await expect(page.locator("#testimony")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(
+    568,
+  );
 });
