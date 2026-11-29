@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <title>Godstack · The hearing</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#summons/1"
+          ><svg viewBox="-24 -24 48 48" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle r="18" />
+              <ellipse rx="22" ry="8" transform="rotate(-44)" />
+              <ellipse rx="22" ry="8" transform="rotate(44)" />
+              <circle r="4" />
+            </g></svg
+          >Godstack</a
+        ><span class="division"
+          >Department of<br />Unintended Consequences</span
+        >
+        <nav>
+          <a href="#index" id="indexLink"
+            ><i data-icon="list"></i><span>Movement index</span></a
+          ><button id="notes"><i data-icon="book"></i>Field notes</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="folio">
+        <span><b class="live"></b> Hearing in session</span
+        ><span id="clock"></span>
+      </div>
+      <div class="spread">
+        <article>
+          <div class="kicker" id="kicker"></div>
+          <h1 id="title"></h1>
+          <p id="testimony"></p>
+          <blockquote>
+            <span class="quote">“</span>
+            <div>
+              <p id="aside"></p>
+              <cite id="voice"></cite>
+            </div>
+          </blockquote>
+          <div class="reading">
+            <a class="primary" id="next"></a
+            ><button id="copy" title="Copy passage link">
+              <i data-icon="link"></i><span>Passage link</span>
+            </button>
+          </div>
+        </article>
+        <section class="exhibit" aria-labelledby="plate">
+          <div class="glass">
+            <div class="figuretop">
+              <span><b class="live"></b> Interactive exhibit</span
+              ><span id="fig"></span>
+            </div>
+            <canvas
+              aria-label="Celestial brass instrument. Use the controls below to examine the evidence."
+            ></canvas>
+            <div id="diagram" hidden></div>
+            <div class="figurebottom">
+              <span id="plate"></span><span id="scale"></span>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="rotate"><i data-icon="rotate"></i>Rotate</button
+            ><button id="inspect"><i data-icon="scan"></i>Inspect</button
+            ><button id="zoom"><i data-icon="zoom"></i>Magnify</button
+            ><button id="options" aria-label="Exhibit settings">
+              <i data-icon="sliders"></i>
+            </button>
+          </div>
+          <p id="finding" role="status" hidden></p>
+        </section>
+      </div>
+      <section id="index" aria-labelledby="movementHeading">
+        <div class="indexhead">
+          <h2 id="movementHeading">The eight movements</h2>
+          <span id="progress"></span>
+        </div>
+        <div id="movements"></div>
+      </section>
+      <footer>
+        <span>Godstack / Hearing record</span>
+        <div id="passages"></div>
+      </footer>
+    </main>
+    <dialog>
+      <div class="modalhead">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+    <span class="sr" id="announce" role="status"></span>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

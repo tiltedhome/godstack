@@ -168,6 +168,7 @@ jobs:
           cp v5/dist/index.html site/v5/index.html
           cp v6/dist/index.html site/v6/index.html
           cp v2gpt/dist/index.html site/v2gpt/index.html
+          cp -R main/v3gpt site/v3gpt
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
