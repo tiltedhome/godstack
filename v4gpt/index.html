@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f1e6" />
+    <meta
+      name="description"
+      content="A story in six chapters about Orra’s breakfast and the minds that could hear it."
+    />
+    <title>Eight Ways to Spill Soup · Godstack</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="masthead shell">
+      <a class="brand" href="#breakfast/1">
+        <span class="imprint" aria-hidden="true"></span>
+        Godstack
+      </a>
+      <nav aria-label="Reader">
+        <button
+          id="contentsButton"
+          aria-controls="contents"
+          aria-expanded="false"
+        >
+          Contents
+        </button>
+        <button id="notesButton" aria-controls="notes" aria-expanded="false">
+          Field notes
+        </button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="spread" id="reading" aria-labelledby="title">
+        <div class="view-picker" role="group" aria-label="Passage view">
+          <button id="textView" aria-pressed="true" aria-controls="prose">
+            Read
+          </button>
+          <button id="exhibitView" aria-pressed="false" aria-controls="exhibit">
+            Examine
+          </button>
+        </div>
+        <article id="prose">
+          <p class="eyebrow">
+            <span id="chapterNumber"></span><span id="chapterTitle"></span>
+          </p>
+          <h1 id="title" tabindex="-1">
+            <span id="titleFirst"></span> <em id="titleLast"></em>
+          </h1>
+          <p id="passage"></p>
+        </article>
+        <figure id="exhibit" aria-labelledby="caption">
+          <div class="plate" id="plate">
+            <canvas aria-hidden="true"></canvas>
+            <div id="diagram" aria-hidden="true" hidden></div>
+            <div class="plate-index" aria-hidden="true">
+              <span id="medium"></span>
+              <span id="figureNumber"></span>
+            </div>
+            <div id="caption"></div>
+          </div>
+          <div class="exhibit-tools">
+            <button id="action" class="action"></button>
+            <div class="toolset">
+              <button
+                class="instrument-button"
+                id="rotate"
+                aria-label="Rotate exhibit"
+                title="Rotate exhibit"
+              >
+                ↻
+              </button>
+              <button
+                class="instrument-button"
+                id="zoom"
+                aria-label="Magnify exhibit"
+                title="Magnify exhibit"
+              >
+                <span class="zoom-icon" aria-hidden="true"></span>
+              </button>
+              <button
+                class="instrument-button"
+                id="settingsButton"
+                aria-label="Exhibit settings"
+                title="Exhibit settings"
+              >
+                <span class="settings-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="readout" role="status" aria-atomic="true">
+            <span id="metric"></span>
+            <p id="finding"></p>
+          </div>
+        </figure>
+      </section>
+      <section
+        id="contents"
+        class="reader-panel"
+        aria-labelledby="contentsTitle"
+        hidden
+      >
+        <h2 id="contentsTitle" tabindex="-1">Contents</h2>
+        <ol id="chapterLinks"></ol>
+      </section>
+      <section
+        id="notes"
+        class="reader-panel"
+        aria-labelledby="notesTitle"
+        hidden
+      >
+        <h2 id="notesTitle" tabindex="-1">Field notes</h2>
+        <p class="notes-chapter" id="notesChapter"></p>
+        <section>
+          <h3>Established ideas</h3>
+          <p id="science"></p>
+        </section>
+        <section>
+          <h3>In Orra’s story</h3>
+          <p id="fiction"></p>
+        </section>
+      </section>
+      <footer class="footer">
+        <nav aria-label="Passages" id="pageNav">
+          <button id="previous" class="previous" aria-label="Previous passage">
+            <span aria-hidden="true">←</span>
+            <span class="prev-text">Previous</span>
+          </button>
+          <div id="passageLinks"></div>
+          <div class="next-group">
+            <button
+              id="copyLink"
+              aria-label="Copy passage link"
+              title="Copy passage link"
+            >
+              <span class="link-icon" aria-hidden="true"></span>
+            </button>
+            <a class="next" id="next" href="#breakfast/2"
+              ><span id="nextLabel">Next passage</span>
+              <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </nav>
+        <button id="resume" hidden>← Back to reading</button>
+      </footer>
+      <noscript
+        >Turn on JavaScript to read the passages and explore the
+        exhibits.</noscript
+      >
+    </main>
+
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <div class="dialog-heading">
+        <h2 id="settingsTitle">Exhibit settings</h2>
+        <button aria-label="Close exhibit settings" data-close="settings">
+          ×
+        </button>
+      </div>
+      <label
+        ><input id="simplified" type="checkbox" /> Simplified 2D view</label
+      >
+      <p>
+        The exhibits use still steps when your device requests reduced motion.
+      </p>
+    </dialog>
+    <dialog id="share" aria-labelledby="shareTitle">
+      <div class="dialog-heading">
+        <h2 id="shareTitle">Passage link</h2>
+        <button aria-label="Close passage link" data-close="share">×</button>
+      </div>
+      <input id="shareURL" aria-label="Passage URL" readonly />
+    </dialog>
+    <p class="sr-only" role="status" id="announcement"></p>
+  </body>
+</html>
